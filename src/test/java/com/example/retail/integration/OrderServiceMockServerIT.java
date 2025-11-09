@@ -7,6 +7,7 @@ import org.mockserver.model.HttpRequest;
 import org.mockserver.model.HttpResponse;
 // Import Times for verification count
 import static org.mockserver.verify.VerificationTimes.exactly;
+
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -39,7 +40,8 @@ class OrderServiceMockServerIT {
         }
     }
 
-    @BeforeEach // Add BeforeEach for resetting state
+    @BeforeEach
+        // Add BeforeEach for resetting state
     void resetMockServer() {
         if (mockServer != null) {
             // Reset expectations and request log before each test
@@ -73,6 +75,7 @@ class OrderServiceMockServerIT {
 
         // Assert
         assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertNotNull(response.getBody());
         assertTrue(response.getBody().contains("Laptop"));
 
         // Verify
@@ -153,6 +156,7 @@ class OrderServiceMockServerIT {
 
         // Assert
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertNotNull(response.getBody());
         assertTrue(response.getBody().contains("abc-001"));
 
         // Verify

@@ -8,6 +8,7 @@ import org.mockserver.model.HttpRequest;
 import org.mockserver.model.HttpResponse;
 // Import Times for verification count
 import static org.mockserver.verify.VerificationTimes.exactly;
+
 import org.springframework.http.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
@@ -22,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockserver.model.JsonBody.json;
 
 @Testcontainers
-public class OrderServiceMockServerContainerIT {
+class OrderServiceMockServerContainerIT {
 
     // Define the image name consistently
     private static final DockerImageName MOCKSERVER_IMAGE = DockerImageName
@@ -58,12 +59,12 @@ public class OrderServiceMockServerContainerIT {
                                 .withStatusCode(200)
                                 .withHeader("Content-Type", "application/json")
                                 .withBody(json("""
-                                {
-                                  "orderId": "123",
-                                  "product": "Laptop",
-                                  "quantity": 1
-                                }
-                                """)) // Use json() helper for response body too
+                                        {
+                                          "orderId": "123",
+                                          "product": "Laptop",
+                                          "quantity": 1
+                                        }
+                                        """)) // Use json() helper for response body too
                 );
 
         String url = mockServerContainer.getEndpoint() + "/orders/123";
@@ -73,6 +74,7 @@ public class OrderServiceMockServerContainerIT {
 
         // Assert
         assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertNotNull(response.getBody());
         assertTrue(response.getBody().contains("Laptop"));
 
         // *** ADD VERIFICATION ***
@@ -157,6 +159,7 @@ public class OrderServiceMockServerContainerIT {
 
         // Assert
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertNotNull(response.getBody());
         assertTrue(response.getBody().contains("abc-001"));
 
         // Verify the POST request was made with the correct path, body, and header
